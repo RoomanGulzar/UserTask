@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Task.Core.DTO;
 using Task.Core.Services;
 using Task.Data.Entities;
 
@@ -17,8 +18,10 @@ namespace Task.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult> Add([FromBody] User user)
+        public async Task<IActionResult> Add([FromBody] UserDto user)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
             var result = await _userService.AddAsync(user);
             if (result == null)
             {
@@ -28,16 +31,18 @@ namespace Task.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Update([FromBody] User user)
+        public async Task<IActionResult> Update([FromBody] UpdateUserDto user)
         {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
             var result = await _userService.UpdateAsync(user);
             if (result == null)
             {
                 return NotFound("User not found.");
             }
             return Ok(result);
-        }   
-
+        }
+        [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var result = await _userService.GetAllAsync();
@@ -58,7 +63,7 @@ namespace Task.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> GetPagedUsers([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null)
+        public async Task<IActionResult> GetPaged([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null)
         {
             var paginationModel = new Core.Helpers.Pagination.PaginationModel
             {

@@ -33,17 +33,11 @@ namespace Task.Core.Repository
 
         public async Task<User?> UpdateAsync(User user)
         {
-            var existingUser = await _context.Users.FindAsync(user.Id);
-            if (existingUser == null)
-            {
-                return null;
-            }
-            existingUser.Username = user.Username;
-            existingUser.Email = user.Email;
-            existingUser.Password = user.Password;
+            _context.Users.Update(user);
             await _context.SaveChangesAsync();
-            return existingUser;
+            return user;
         }
+
 
 
         public async Task<(IEnumerable<User> Users, int TotalCount)> GetPagedUsersAsync(int pageNumber, int pageSize, string? search = null)

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Task.Core.AutoMapper;
 using Task.Core.Repository;
 using Task.Core.Services;
 using Task.Data;
@@ -19,6 +20,13 @@ builder.Services.AddDbContext<ApplicationDbContext>(
     });
 
 
+
+#region AutoMapper
+builder.Services.AddAutoMapper(x =>
+{
+    x.AddProfile(typeof(AutoMapperProfile));
+});
+#endregion
 
 #region Repository
 builder.Services.AddScoped<IUserRepository, UserRepository>();
